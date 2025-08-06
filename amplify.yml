@@ -4,26 +4,19 @@ backend:
   phases:
     build:
       commands:
-        # 1) Instalamos dependencias (cache opcional)
         - npm ci --cache .npm --prefer-offline
-        # 2) Desplegamos tu backend Gen 2 usando pipeline-deploy
-        #    $AWS_BRANCH y $AWS_APP_ID los inyecta Amplify Console
-        - npx ampx pipeline-deploy \
-            --app-id $AWS_APP_ID \
-            --branch $AWS_BRANCH
+        - amplifyPush --simple
 
 frontend:
   phases:
     preBuild:
       commands:
-        # (Opcional) doble instalación para asegurar cache limpio
         - npm ci
     build:
       commands:
         - npm run build
 
   artifacts:
-    # Carpeta donde Vite deja los estáticos
     baseDirectory: dist
     files:
       - '**/*'
